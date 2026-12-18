@@ -18,40 +18,25 @@ from sklearn.decomposition import TruncatedSVD
 from sklearn.dummy import DummyClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score, classification_report, cohen_kappa_score, confusion_matrix,
-    f1_score, mean_absolute_error, precision_recall_fscore_support,
-)
+from sklearn.metrics import classification_report
 from sklearn.svm import LinearSVC, SVC
 
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CLASS_ORDER = ["easy", "medium", "medium_hard", "hard", "very_hard"]
-LABELS = list(range(5))
-
-
-def evaluate(y_true, y_pred):
-    """One definition of every metric, reused for all baselines and models."""
-    yt, yp = np.asarray(y_true, dtype=int), np.asarray(y_pred, dtype=int)
-    p, r, f, support = precision_recall_fscore_support(
-        yt, yp, labels=LABELS, average=None, zero_division=0
+try:
+    from eval_utils import (
+        CLASS_ORDER,
+        LABELS,
+        PROJECT_ROOT,
+        evaluate,
+        write_e4_summary as write_summary,
     )
-    return {
-        "accuracy": float(accuracy_score(yt, yp)),
-        "macro_f1": float(f1_score(yt, yp, labels=LABELS, average="macro", zero_division=0)),
-        "weighted_f1": float(f1_score(yt, yp, labels=LABELS, average="weighted", zero_division=0)),
-        "macro_precision": float(np.mean(p)),
-        "macro_recall": float(np.mean(r)),
-        "per_class": {
-            name: {"precision": float(p[i]), "recall": float(r[i]),
-                   "f1": float(f[i]), "support": int(support[i])}
-            for i, name in enumerate(CLASS_ORDER)
-        },
-        "confusion_matrix": confusion_matrix(yt, yp, labels=LABELS).tolist(),
-        "ordinal_mae": float(mean_absolute_error(yt, yp)),
-        "adjacent_accuracy": float(np.mean(np.abs(yt - yp) <= 1)),
-        "qwk": float(cohen_kappa_score(yt, yp, labels=LABELS, weights="quadratic")),
-    }
+except ImportError:
+    from scripts.eval_utils import (
+        CLASS_ORDER,
+        LABELS,
+        PROJECT_ROOT,
+        evaluate,
+        write_e4_summary as write_summary,
+    )
 
 
 def load_features(features_dir):
@@ -135,56 +120,6 @@ def model_scores(model, x, y, splits):
         pred, seconds = predict_timed(model, x[s])
         out[s] = {"metrics": evaluate(y[s], pred), "inference_seconds": seconds}
     return out
-
-
-def write_summary(result, path):
-    """Write report-ready values from the saved experiment only."""
-    def row(name, item):
-        v, t = item["val"]["metrics"], item["test"]["metrics"]
-        return (f"| {name} | {v['macro_f1']:.4f} | {v['accuracy']:.4f} | "
-                f"{v['adjacent_accuracy']:.4f} | {v['qwk']:.4f} | "
-                f"{t['macro_f1']:.4f} | {t['accuracy']:.4f} | "
-                f"{t['adjacent_accuracy']:.4f} | {t['qwk']:.4f} | "
-                f"{item['training_seconds']:.2f} | "
-                f"{item['val']['inference_seconds']:.2f} / {item['test']['inference_seconds']:.2f} |")
-    best = result["best_hyperparameters"]
-    rbf = result["rbf"]
-    cm = np.asarray(result["linear"]["test"]["metrics"]["confusion_matrix"])
-    pairs = [(int(cm[i, j]), CLASS_ORDER[i], CLASS_ORDER[j])
-             for i in LABELS for j in LABELS if i != j]
-    pairs.sort(reverse=True)
-    lines = ["# E4 — TF-IDF + SVM", "",
-             "Saved E2 title + description features; train/validation/test = "
-             + "/".join(str(result["split_sizes"][s]) for s in ("train", "val", "test")) + ".",
-             f"Selection: validation macro-F1, then QWK, then smaller C. Seed: {result['seed']}.",
-             f"Best LinearSVC: C={best['C']}, class_weight={best['class_weight']}, max_iter={best['max_iter']}.",
-             f"Convergence: {sum(bool(g['converged']) for g in result['grid_results'])}/6 grid configurations converged.",
-             "", "| Model | Train macro-F1 | Train accuracy |",
-             "| --- | ---: | ---: |",
-             f"| LinearSVC | {result['linear']['train']['metrics']['macro_f1']:.4f} | {result['linear']['train']['metrics']['accuracy']:.4f} |",
-             "", "| Model | Val macro-F1 | Val accuracy | Val ±1 | Val QWK | Test macro-F1 | Test accuracy | Test ±1 | Test QWK | Fit seconds | Val / test predict seconds |",
-             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-             row("LinearSVC", result["linear"])]
-    if rbf["status"] == "completed":
-        lines.insert(lines.index("| Model | Val macro-F1 | Val accuracy | Val ±1 | Val QWK | Test macro-F1 | Test accuracy | Test ±1 | Test QWK | Fit seconds | Val / test predict seconds |") - 1,
-                     f"| RBF SVC | {rbf['train']['metrics']['macro_f1']:.4f} | {rbf['train']['metrics']['accuracy']:.4f} |")
-        lines.append(row("RBF SVC (" + rbf["feature_space"] + ")", rbf))
-        delta = rbf["val"]["metrics"]["macro_f1"] - result["linear"]["val"]["metrics"]["macro_f1"]
-        lines.append(f"\nRBF validation macro-F1 difference from LinearSVC: {delta:+.4f}. "
-                     "The validation split selects the model; small differences on one random split may be noise. "
-                     "Compare the fit and prediction times before accepting the extra cost.")
-    else:
-        lines.append(f"\nRBF: skipped — {rbf['reason']}.")
-    lines.extend(["", "Validation context: " + "; ".join(
-        f"{name} macro-F1={entry['val']['metrics']['macro_f1']:.4f}, accuracy={entry['val']['metrics']['accuracy']:.4f}"
-        for name, entry in result["baselines"].items()) + ".",
-        "Most frequent LinearSVC test confusions: " + "; ".join(
-            f"{actual} → {predicted}: {count}" for count, actual, predicted in pairs[:3]) + ".",
-        "Feature caution: leading positive terms should be checked for source/format cues; "
-        "a high coefficient does not show a causal difficulty signal.",
-        "The split is stratified random, not source-held-out; performance on unseen sources is unknown.", ""])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def run_experiment(features_dir, out_dir, seed=42, run_rbf=False):

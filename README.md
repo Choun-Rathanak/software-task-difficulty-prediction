@@ -26,7 +26,7 @@ The main input for the notebooks is `data/processed/taco_clean_combined.csv`. It
 
 The data preparation code starts with [BAAI/TACO](https://huggingface.co/datasets/BAAI/TACO). The combined dataset used in the saved notebooks also includes real problems from additional competitive programming sources through `scripts/augment_taco_balanced.py`. That script maps source ratings or levels to the five project classes using source-specific thresholds. These mappings are project labels, not a universal difficulty standard.
 
-The saved E1 metadata records **28,987** cleaned problems: **23,189** training, **2,899** validation, and **2,899** test problems. The splits are stratified with `random_state=42`. Those numbers describe the saved local run and may change if the source data or preparation steps change.
+The saved E1 metadata records **24,933** cleaned problems (after downsampling `easy` to 5,000): **19,946** training, **2,493** validation, and **2,494** test problems. The splits are stratified 80/10/10 with `random_state=42`. Those numbers describe the saved local run and may change if the source data or preparation steps change.
 
 ## Project structure
 
@@ -42,7 +42,10 @@ The saved E1 metadata records **28,987** cleaned problems: **23,189** training, 
 | `notebooks/03_TFIDF_feature_extraction.ipynb` | Build and save TF-IDF features from the existing splits. |
 | `notebooks/04_TFIDF_SVM.ipynb` | Run E4 SVM selection, comparison, error analysis, and report. |
 | `scripts/train_tfidf_svm.py` | Rerun the same E4 experiment from the command line. |
-| `results/e4_tfidf_svm_summary.md` | Report-ready table produced from the E4 run. |
+| `scripts/eval_utils.py` | Shared metric evaluation, baseline locking, and experiment tracker logging. |
+| `results/e4_tfidf_svm_summary.md` | Report-ready table produced from the E4 run (including MAE and per-class recall). |
+| `results/baseline_locked.md` | Locked E4 LinearSVC baseline scorecard used for comparing later steps. |
+| `results/experiment_tracker.csv` | Machine-readable comparison table logging metrics and deltas vs. the locked baseline. |
 | `data/` | Local downloads, intermediate CSVs, splits, and feature artifacts; ignored by Git. |
 
 ## Setup and workflow
@@ -82,9 +85,9 @@ python scripts/train_tfidf_svm.py --run-rbf
 python scripts/train_tfidf_svm.py --features-dir data/features/tfidf --out-dir data/models/tfidf_svm --seed 42 --run-rbf
 ```
 
-Outputs are in `data/models/tfidf_svm/`; see `results/e4_tfidf_svm_summary.md` for the observed validation/test table. The stratified random split is **not source-held-out**, so the reported scores do not establish performance on unseen sources.
+Outputs are in `data/models/tfidf_svm/`; see `results/e4_tfidf_svm_summary.md` for the observed validation/test table and `results/baseline_locked.md` / `results/experiment_tracker.csv` for the locked baseline scorecard (`python scripts/eval_utils.py --lock-baseline`). The stratified random split is **not source-held-out**, so the reported scores do not establish performance on unseen sources.
 
-In the saved run, all six linear configurations converged. `C=0.1`, `class_weight="balanced"` won validation macro-F1. Its train/validation/test macro-F1 was **0.6657 / 0.4530 / 0.4411**, and accuracy was **0.6925 / 0.5074 / 0.4988**. The optional RBF model used train-only 300-component SVD after its sparse pilot estimated about 233 seconds for a full fit. Its train/validation/test macro-F1 was **0.7401 / 0.4711 / 0.4623**, and accuracy was **0.7527 / 0.5074 / 0.5012**. Its validation macro-F1 gain was **0.0181**; its final fit took about 48 seconds versus under 1 second for linear. These results describe one split, so a small gain should be treated cautiously.
+In the saved run, all six linear configurations converged. `C=0.1`, `class_weight=None` won validation macro-F1. Its train/validation/test macro-F1 was **0.6672 / 0.4627 / 0.4310**, accuracy was **0.6734 / 0.4749 / 0.4455**, and test ordinal metrics were **QWK 0.6012**, **MAE 0.8837**, and **±1 accuracy 0.7578**. The optional RBF model used train-only 300-component SVD after its sparse pilot estimated about 195 seconds for a full fit. Its train/validation/test macro-F1 was **0.9902 / 0.4599 / 0.4401**, and accuracy was **0.9902 / 0.4617 / 0.4427**. Its validation macro-F1 difference from LinearSVC was **-0.0028**; its final fit took about 55 seconds versus under 1 second for linear. These results describe one split, so small differences should be treated cautiously.
 
 ## Reproducibility notes
 

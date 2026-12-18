@@ -1,0 +1,9 @@
+model,features,class_weight,val_accuracy,val_macro_f1,val_qwk,val_mae
+Majority baseline (DummyClassifier),None (most frequent class),n/a,0.2006,0.0668,0.0,1.9944
+HistGradientBoostingClassifier,Domain only (30 raw),balanced,0.4308,0.4234,0.5225,0.9611
+LogisticRegression (C=1.0),"Domain only (30, log1p+StandardScaler)",balanced,0.369,0.3589,0.387,1.1528
+LogisticRegression (C=1.0),TF-IDF only (10k),balanced,0.4709,0.4658,0.5913,0.8548
+LinearSVC (C=0.1),TF-IDF only (10k),balanced,0.4737,0.4611,0.5901,0.8728
+"LogisticRegression (C=1.0, w=0.25)",TF-IDF + Domain hstack (log1p+StandardScaler),balanced,0.4946,0.49,0.616,0.8087
+"LinearSVC (C=0.1, w=0.25)",TF-IDF + Domain hstack (log1p+StandardScaler),balanced,0.497,0.486,0.6138,0.8259
+Stacking HGB (OOF LogisticRegression probs + Domain),5 OOF TF-IDF probs + 30 Domain (raw),balanced,0.4914,0.4824,0.6352,0.8043

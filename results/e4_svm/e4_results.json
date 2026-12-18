@@ -14,162 +14,162 @@
   },
   "final_metrics": {
     "Training": {
-      "Accuracy": 0.6737190414118119,
-      "Macro Precision": 0.6773030553368962,
-      "Macro Recall": 0.6741128231120121,
-      "Macro F1": 0.6675894791791468,
-      "Weighted F1": 0.6674550809516082
+      "Accuracy": 0.6733680938534042,
+      "Macro Precision": 0.676778440241778,
+      "Macro Recall": 0.67376213887481,
+      "Macro F1": 0.6671762051139292,
+      "Weighted F1": 0.667041288449029
     },
     "Validation": {
-      "Accuracy": 0.4761331728840754,
-      "Macro Precision": 0.46575150639701174,
-      "Macro Recall": 0.4766004056795132,
-      "Macro F1": 0.46397196001189,
-      "Weighted F1": 0.4637158986788036
+      "Accuracy": 0.47492980344965907,
+      "Macro Precision": 0.4642646862203293,
+      "Macro Recall": 0.4753947261663286,
+      "Macro F1": 0.4626942787737658,
+      "Weighted F1": 0.46243682117129103
     },
     "Testing": {
       "Accuracy": 0.4454691259021652,
-      "Macro Precision": 0.42870225594654665,
-      "Macro Recall": 0.445872064777328,
-      "Macro F1": 0.4314224571149879,
-      "Weighted F1": 0.4311713266543961
+      "Macro Precision": 0.4284878119432352,
+      "Macro Recall": 0.44587692307692317,
+      "Macro F1": 0.4309655613312528,
+      "Weighted F1": 0.43071249884170043
     }
   },
   "gaps": {
     "Training - Validation (Overfitting Gap)": {
-      "Accuracy": 0.19758586852773652,
-      "Macro Precision": 0.21155154893988443,
-      "Macro Recall": 0.19751241743249898,
-      "Macro F1": 0.2036175191672568,
-      "Weighted F1": 0.20373918227280463
+      "Accuracy": 0.19843829040374517,
+      "Macro Precision": 0.21251375402144873,
+      "Macro Recall": 0.19836741270848135,
+      "Macro F1": 0.20448192634016338,
+      "Weighted F1": 0.20460446727773796
     },
     "Training - Testing (Overfitting Gap)": {
-      "Accuracy": 0.22824991550964674,
-      "Macro Precision": 0.24860079939034951,
-      "Macro Recall": 0.22824075833468416,
-      "Macro F1": 0.2361670220641589,
-      "Weighted F1": 0.2362837542972121
+      "Accuracy": 0.22789896795123904,
+      "Macro Precision": 0.24829062829854281,
+      "Macro Recall": 0.2278852157978868,
+      "Macro F1": 0.23621064378267637,
+      "Weighted F1": 0.23632878960732856
     },
     "Validation - Testing (Unseen Consistency)": {
-      "Accuracy": 0.03066404698191022,
-      "Macro Precision": 0.03704925045046509,
-      "Macro Recall": 0.03072834090218518,
-      "Macro F1": 0.032549502896902116,
-      "Weighted F1": 0.03254457202440747
+      "Accuracy": 0.029460677547493874,
+      "Macro Precision": 0.035776874277094084,
+      "Macro Recall": 0.029517803089405437,
+      "Macro F1": 0.03172871744251299,
+      "Weighted F1": 0.031724322329590604
     }
   },
   "class_weighting_same_c": {
     "C": 0.1,
     "unweighted": {
       "Training": {
-        "Accuracy": 0.6737190414118119,
-        "Macro Precision": 0.6773030553368962,
-        "Macro Recall": 0.6741128231120121,
-        "Macro F1": 0.6675894791791468,
-        "Weighted F1": 0.6674550809516082
+        "Accuracy": 0.6733680938534042,
+        "Macro Precision": 0.676778440241778,
+        "Macro Recall": 0.67376213887481,
+        "Macro F1": 0.6671762051139292,
+        "Weighted F1": 0.667041288449029
       },
       "Validation": {
-        "Accuracy": 0.4761331728840754,
-        "Macro Precision": 0.46575150639701174,
-        "Macro Recall": 0.4766004056795132,
-        "Macro F1": 0.46397196001189,
-        "Weighted F1": 0.4637158986788036
+        "Accuracy": 0.47492980344965907,
+        "Macro Precision": 0.4642646862203293,
+        "Macro Recall": 0.4753947261663286,
+        "Macro F1": 0.4626942787737658,
+        "Weighted F1": 0.46243682117129103
       },
       "Testing": {
         "Accuracy": 0.4454691259021652,
-        "Macro Precision": 0.42870225594654665,
-        "Macro Recall": 0.445872064777328,
-        "Macro F1": 0.4314224571149879,
-        "Weighted F1": 0.4311713266543961
+        "Macro Precision": 0.4284878119432352,
+        "Macro Recall": 0.44587692307692317,
+        "Macro F1": 0.4309655613312528,
+        "Weighted F1": 0.43071249884170043
       }
     },
     "balanced": {
       "Training": {
-        "Accuracy": 0.6734683645843779,
-        "Macro Precision": 0.6773283937031062,
-        "Macro Recall": 0.6738744551444501,
-        "Macro F1": 0.6672031531152253,
-        "Weighted F1": 0.6670676223475217
+        "Accuracy": 0.6732176877569438,
+        "Macro Precision": 0.67691970273168,
+        "Macro Recall": 0.6736217181956411,
+        "Macro F1": 0.6669175887327824,
+        "Weighted F1": 0.6667823895386598
       },
       "Validation": {
-        "Accuracy": 0.4753309265944645,
-        "Macro Precision": 0.4649309069879314,
-        "Macro Recall": 0.47580608519269774,
-        "Macro F1": 0.4629087202767688,
-        "Weighted F1": 0.4626529289656776
+        "Accuracy": 0.47372643401524267,
+        "Macro Precision": 0.46293766379080725,
+        "Macro Recall": 0.47420040567951316,
+        "Macro F1": 0.46113296082686867,
+        "Weighted F1": 0.46087707517394116
       },
       "Testing": {
-        "Accuracy": 0.446271050521251,
-        "Macro Precision": 0.4292028740469105,
-        "Macro Recall": 0.4466914979757085,
-        "Macro F1": 0.43179424573136443,
-        "Weighted F1": 0.431537303681252
+        "Accuracy": 0.4454691259021652,
+        "Macro Precision": 0.4283781991242293,
+        "Macro Recall": 0.44588663967611336,
+        "Macro F1": 0.43071802864819997,
+        "Weighted F1": 0.4304627181190542
       }
     },
     "delta_balanced_minus_unweighted": {
       "Training": {
-        "\u0394 Accuracy": -0.00025067682743407094,
-        "\u0394 Macro Precision": 2.5338366209992635e-05,
-        "\u0394 Macro Recall": -0.0002383679675620476,
-        "\u0394 Macro F1": -0.00038632606392152713,
-        "\u0394 Weighted F1": -0.00038745860408651023
+        "\u0394 Accuracy": -0.00015040609646044256,
+        "\u0394 Macro Precision": 0.0001412624899019832,
+        "\u0394 Macro Recall": -0.00014042067916886225,
+        "\u0394 Macro F1": -0.0002586163811467701,
+        "\u0394 Weighted F1": -0.00025889891036923185
       },
       "Validation": {
-        "\u0394 Accuracy": -0.0008022462896108973,
-        "\u0394 Macro Precision": -0.0008205994090803581,
-        "\u0394 Macro Recall": -0.0007943204868154363,
-        "\u0394 Macro F1": -0.0010632397351211798,
-        "\u0394 Weighted F1": -0.0010629697131259719
+        "\u0394 Accuracy": -0.0012033694344164014,
+        "\u0394 Macro Precision": -0.00132702242952204,
+        "\u0394 Macro Recall": -0.0011943204868154478,
+        "\u0394 Macro F1": -0.0015613179468971228,
+        "\u0394 Weighted F1": -0.0015597459973498706
       },
       "Testing": {
-        "\u0394 Accuracy": 0.000801924619085792,
-        "\u0394 Macro Precision": 0.0005006181003638366,
-        "\u0394 Macro Recall": 0.0008194331983805148,
-        "\u0394 Macro F1": 0.0003717886163765449,
-        "\u0394 Weighted F1": 0.0003659770268558682
+        "\u0394 Accuracy": 0.0,
+        "\u0394 Macro Precision": -0.00010961281900589981,
+        "\u0394 Macro Recall": 9.716599190190411e-06,
+        "\u0394 Macro F1": -0.00024753268305283127,
+        "\u0394 Weighted F1": -0.0002497807226462534
       }
     }
   },
   "class_weighting_best_unweighted": {
     "Training": {
-      "Accuracy": 0.6737190414118119,
-      "Macro Precision": 0.6773030553368962,
-      "Macro Recall": 0.6741128231120121,
-      "Macro F1": 0.6675894791791468,
-      "Weighted F1": 0.6674550809516082
+      "Accuracy": 0.6733680938534042,
+      "Macro Precision": 0.676778440241778,
+      "Macro Recall": 0.67376213887481,
+      "Macro F1": 0.6671762051139292,
+      "Weighted F1": 0.667041288449029
     },
     "Validation": {
-      "Accuracy": 0.4761331728840754,
-      "Macro Precision": 0.46575150639701174,
-      "Macro Recall": 0.4766004056795132,
-      "Macro F1": 0.46397196001189,
-      "Weighted F1": 0.4637158986788036
+      "Accuracy": 0.47492980344965907,
+      "Macro Precision": 0.4642646862203293,
+      "Macro Recall": 0.4753947261663286,
+      "Macro F1": 0.4626942787737658,
+      "Weighted F1": 0.46243682117129103
     },
     "Testing": {
       "Accuracy": 0.4454691259021652,
-      "Macro Precision": 0.42870225594654665,
-      "Macro Recall": 0.445872064777328,
-      "Macro F1": 0.4314224571149879,
-      "Weighted F1": 0.4311713266543961
+      "Macro Precision": 0.4284878119432352,
+      "Macro Recall": 0.44587692307692317,
+      "Macro F1": 0.4309655613312528,
+      "Weighted F1": 0.43071249884170043
     }
   },
   "test_classification_report": {
     "easy": {
-      "precision": 0.5741935483870968,
-      "recall": 0.712,
-      "f1-score": 0.6357142857142857,
+      "precision": 0.5712,
+      "recall": 0.714,
+      "f1-score": 0.6346666666666667,
       "support": 500.0
     },
     "medium": {
-      "precision": 0.40931372549019607,
-      "recall": 0.334,
-      "f1-score": 0.36784140969163,
+      "precision": 0.4119106699751861,
+      "recall": 0.332,
+      "f1-score": 0.36766334440753046,
       "support": 500.0
     },
     "medium_hard": {
-      "precision": 0.33236994219653176,
-      "recall": 0.23,
-      "f1-score": 0.2718676122931442,
+      "precision": 0.3323615160349854,
+      "recall": 0.228,
+      "f1-score": 0.2704626334519573,
       "support": 500.0
     },
     "hard": {
@@ -179,60 +179,60 @@
       "support": 500.0
     },
     "very_hard": {
-      "precision": 0.47566718995290425,
-      "recall": 0.6133603238866396,
-      "f1-score": 0.5358090185676393,
+      "precision": 0.475,
+      "recall": 0.6153846153846154,
+      "f1-score": 0.5361552028218695,
       "support": 494.0
     },
     "accuracy": 0.4454691259021652,
     "macro avg": {
-      "precision": 0.42870225594654665,
-      "recall": 0.445872064777328,
-      "f1-score": 0.4314224571149879,
+      "precision": 0.4284878119432351,
+      "recall": 0.44587692307692317,
+      "f1-score": 0.4309655613312528,
       "support": 2494.0
     },
     "weighted avg": {
-      "precision": 0.42858926893610627,
+      "precision": 0.42837591413716436,
       "recall": 0.4454691259021652,
-      "f1-score": 0.4311713266543961,
+      "f1-score": 0.43071249884170043,
       "support": 2494.0
     }
   },
   "test_confusion_matrix": [
     [
-      356,
-      61,
+      357,
+      60,
       36,
       33,
       14
     ],
     [
+      116,
+      166,
+      72,
+      94,
+      52
+    ],
+    [
+      88,
+      108,
       114,
-      167,
-      71,
-      95,
-      53
+      96,
+      94
     ],
     [
-      87,
-      110,
-      115,
-      95,
-      93
-    ],
-    [
-      39,
-      55,
-      62,
+      40,
+      53,
+      61,
       170,
-      174
+      176
     ],
     [
       24,
-      15,
-      62,
+      16,
+      60,
       90,
-      303
+      304
     ]
   ]
 }

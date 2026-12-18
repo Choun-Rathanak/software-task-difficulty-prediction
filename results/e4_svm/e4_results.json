@@ -1,0 +1,238 @@
+{
+  "experiment": "E4_TFIDF_Linear_SVM",
+  "model_name": "Linear SVM (LinearSVC)",
+  "selection_criterion": "Highest Validation Macro F1-score (Test untouched during selection)",
+  "selected_params": {
+    "class_weight": null,
+    "C": 0.1,
+    "max_iter": 5000,
+    "random_state": 42
+  },
+  "best_unweighted_params": {
+    "class_weight": null,
+    "C": 0.1
+  },
+  "final_metrics": {
+    "Training": {
+      "Accuracy": 0.6737190414118119,
+      "Macro Precision": 0.6773030553368962,
+      "Macro Recall": 0.6741128231120121,
+      "Macro F1": 0.6675894791791468,
+      "Weighted F1": 0.6674550809516082
+    },
+    "Validation": {
+      "Accuracy": 0.4761331728840754,
+      "Macro Precision": 0.46575150639701174,
+      "Macro Recall": 0.4766004056795132,
+      "Macro F1": 0.46397196001189,
+      "Weighted F1": 0.4637158986788036
+    },
+    "Testing": {
+      "Accuracy": 0.4454691259021652,
+      "Macro Precision": 0.42870225594654665,
+      "Macro Recall": 0.445872064777328,
+      "Macro F1": 0.4314224571149879,
+      "Weighted F1": 0.4311713266543961
+    }
+  },
+  "gaps": {
+    "Training - Validation (Overfitting Gap)": {
+      "Accuracy": 0.19758586852773652,
+      "Macro Precision": 0.21155154893988443,
+      "Macro Recall": 0.19751241743249898,
+      "Macro F1": 0.2036175191672568,
+      "Weighted F1": 0.20373918227280463
+    },
+    "Training - Testing (Overfitting Gap)": {
+      "Accuracy": 0.22824991550964674,
+      "Macro Precision": 0.24860079939034951,
+      "Macro Recall": 0.22824075833468416,
+      "Macro F1": 0.2361670220641589,
+      "Weighted F1": 0.2362837542972121
+    },
+    "Validation - Testing (Unseen Consistency)": {
+      "Accuracy": 0.03066404698191022,
+      "Macro Precision": 0.03704925045046509,
+      "Macro Recall": 0.03072834090218518,
+      "Macro F1": 0.032549502896902116,
+      "Weighted F1": 0.03254457202440747
+    }
+  },
+  "class_weighting_same_c": {
+    "C": 0.1,
+    "unweighted": {
+      "Training": {
+        "Accuracy": 0.6737190414118119,
+        "Macro Precision": 0.6773030553368962,
+        "Macro Recall": 0.6741128231120121,
+        "Macro F1": 0.6675894791791468,
+        "Weighted F1": 0.6674550809516082
+      },
+      "Validation": {
+        "Accuracy": 0.4761331728840754,
+        "Macro Precision": 0.46575150639701174,
+        "Macro Recall": 0.4766004056795132,
+        "Macro F1": 0.46397196001189,
+        "Weighted F1": 0.4637158986788036
+      },
+      "Testing": {
+        "Accuracy": 0.4454691259021652,
+        "Macro Precision": 0.42870225594654665,
+        "Macro Recall": 0.445872064777328,
+        "Macro F1": 0.4314224571149879,
+        "Weighted F1": 0.4311713266543961
+      }
+    },
+    "balanced": {
+      "Training": {
+        "Accuracy": 0.6734683645843779,
+        "Macro Precision": 0.6773283937031062,
+        "Macro Recall": 0.6738744551444501,
+        "Macro F1": 0.6672031531152253,
+        "Weighted F1": 0.6670676223475217
+      },
+      "Validation": {
+        "Accuracy": 0.4753309265944645,
+        "Macro Precision": 0.4649309069879314,
+        "Macro Recall": 0.47580608519269774,
+        "Macro F1": 0.4629087202767688,
+        "Weighted F1": 0.4626529289656776
+      },
+      "Testing": {
+        "Accuracy": 0.446271050521251,
+        "Macro Precision": 0.4292028740469105,
+        "Macro Recall": 0.4466914979757085,
+        "Macro F1": 0.43179424573136443,
+        "Weighted F1": 0.431537303681252
+      }
+    },
+    "delta_balanced_minus_unweighted": {
+      "Training": {
+        "\u0394 Accuracy": -0.00025067682743407094,
+        "\u0394 Macro Precision": 2.5338366209992635e-05,
+        "\u0394 Macro Recall": -0.0002383679675620476,
+        "\u0394 Macro F1": -0.00038632606392152713,
+        "\u0394 Weighted F1": -0.00038745860408651023
+      },
+      "Validation": {
+        "\u0394 Accuracy": -0.0008022462896108973,
+        "\u0394 Macro Precision": -0.0008205994090803581,
+        "\u0394 Macro Recall": -0.0007943204868154363,
+        "\u0394 Macro F1": -0.0010632397351211798,
+        "\u0394 Weighted F1": -0.0010629697131259719
+      },
+      "Testing": {
+        "\u0394 Accuracy": 0.000801924619085792,
+        "\u0394 Macro Precision": 0.0005006181003638366,
+        "\u0394 Macro Recall": 0.0008194331983805148,
+        "\u0394 Macro F1": 0.0003717886163765449,
+        "\u0394 Weighted F1": 0.0003659770268558682
+      }
+    }
+  },
+  "class_weighting_best_unweighted": {
+    "Training": {
+      "Accuracy": 0.6737190414118119,
+      "Macro Precision": 0.6773030553368962,
+      "Macro Recall": 0.6741128231120121,
+      "Macro F1": 0.6675894791791468,
+      "Weighted F1": 0.6674550809516082
+    },
+    "Validation": {
+      "Accuracy": 0.4761331728840754,
+      "Macro Precision": 0.46575150639701174,
+      "Macro Recall": 0.4766004056795132,
+      "Macro F1": 0.46397196001189,
+      "Weighted F1": 0.4637158986788036
+    },
+    "Testing": {
+      "Accuracy": 0.4454691259021652,
+      "Macro Precision": 0.42870225594654665,
+      "Macro Recall": 0.445872064777328,
+      "Macro F1": 0.4314224571149879,
+      "Weighted F1": 0.4311713266543961
+    }
+  },
+  "test_classification_report": {
+    "easy": {
+      "precision": 0.5741935483870968,
+      "recall": 0.712,
+      "f1-score": 0.6357142857142857,
+      "support": 500.0
+    },
+    "medium": {
+      "precision": 0.40931372549019607,
+      "recall": 0.334,
+      "f1-score": 0.36784140969163,
+      "support": 500.0
+    },
+    "medium_hard": {
+      "precision": 0.33236994219653176,
+      "recall": 0.23,
+      "f1-score": 0.2718676122931442,
+      "support": 500.0
+    },
+    "hard": {
+      "precision": 0.35196687370600416,
+      "recall": 0.34,
+      "f1-score": 0.34587995930824006,
+      "support": 500.0
+    },
+    "very_hard": {
+      "precision": 0.47566718995290425,
+      "recall": 0.6133603238866396,
+      "f1-score": 0.5358090185676393,
+      "support": 494.0
+    },
+    "accuracy": 0.4454691259021652,
+    "macro avg": {
+      "precision": 0.42870225594654665,
+      "recall": 0.445872064777328,
+      "f1-score": 0.4314224571149879,
+      "support": 2494.0
+    },
+    "weighted avg": {
+      "precision": 0.42858926893610627,
+      "recall": 0.4454691259021652,
+      "f1-score": 0.4311713266543961,
+      "support": 2494.0
+    }
+  },
+  "test_confusion_matrix": [
+    [
+      356,
+      61,
+      36,
+      33,
+      14
+    ],
+    [
+      114,
+      167,
+      71,
+      95,
+      53
+    ],
+    [
+      87,
+      110,
+      115,
+      95,
+      93
+    ],
+    [
+      39,
+      55,
+      62,
+      170,
+      174
+    ],
+    [
+      24,
+      15,
+      62,
+      90,
+      303
+    ]
+  ]
+}
